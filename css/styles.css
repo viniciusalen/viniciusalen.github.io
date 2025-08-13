@@ -1,0 +1,141 @@
+
+/* styles.css — versão simples com leve melhoria visual */
+:root{
+  --accent:#2d6cdf;
+  --bg:#f7f9fc;
+  --text:#222;
+  --muted:#555;
+  --border:#e5e7eb;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+}
+
+a{color:inherit}
+a:hover{color:var(--accent)}
+
+.container{width:min(980px,92vw);margin:0 auto}
+
+.site-header{
+  position:sticky;
+  top:0;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 0 rgba(0,0,0,.03);
+  z-index:10;
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 0;
+}
+.logo{font-weight:bold;text-decoration:none}
+.nav a{
+  text-decoration:none;color:#333;margin-left:12px;padding:6px 8px;border-radius:6px
+}
+.nav a[aria-current="page"]{color:var(--accent);font-weight:bold;border-bottom:2px solid var(--accent)}
+.nav a:hover{background:#f2f6ff}
+
+.site-main{padding:18px 0 36px}
+h1{margin:0 0 12px;font-size:1.7rem}
+h2{margin:18px 0 8px;font-size:1.25rem}
+h3{margin:12px 0 6px;font-size:1.05rem}
+p{margin:0 0 12px;color:var(--text)}
+.small{font-size:.95rem;color:var(--muted)}
+
+.links-simples a{
+  display:inline-block;margin:6px 8px 0 0;padding:6px 10px;
+  border:1px solid var(--border);border-radius:6px;background:#fff;text-decoration:none
+}
+.links-simples a:hover{border-color:var(--accent);background:#f2f6ff}
+
+/* Listas gerais */
+ul{padding-left:18px}
+li{margin:6px 0}
+
+/* Timeline simples para formação */
+.timeline{list-style:none;padding-left:14px;margin:0 0 10px;border-left:2px solid var(--border)}
+.timeline li{padding-left:10px;margin:12px 0}
+.timeline li strong{color:#111}
+
+/* Cards simples para portfólio */
+.cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards li a{
+  display:block;border:1px solid var(--border);border-radius:8px;background:#fff;
+  padding:12px;text-decoration:none
+}
+.cards li a:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.04);transform:translateY(-1px)}
+
+/* Formulário básico (sem validações JS) */
+.form{max-width:620px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px}
+.form-row{display:grid;gap:6px;margin:10px 0}
+label{font-weight:bold}
+input,textarea{
+  padding:10px;border:1px solid #ccc;border-radius:6px;font:inherit;background:#fff;color:#111
+}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.form-actions{margin-top:8px}
+button.btn{padding:8px 12px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;cursor:pointer}
+button.btn:hover{filter:brightness(0.95)}
+
+.site-footer{
+  border-top:1px solid var(--border);background:#fff;color:#666;padding:12px 0;margin-top:24px;font-size:.95rem
+}
+
+/* Acessibilidade */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px
+}
+
+@media (max-width:560px){
+  h1{font-size:1.5rem}
+  .nav a{margin-left:8px;padding:6px}
+}
+
+
+/* --- Sticky footer layout --- */
+html, body { height: 100%; }
+body { display: flex; min-height: 100vh; flex-direction: column; }
+.site-main { flex: 1; }
+
+/* --- Botão voltar ao topo --- */
+#toTop{
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: none;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #111;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+}
+#toTop.show{ display: inline-block; }
+#toTop:hover{ background: #f2f6ff; border-color: #c9d7ff; }
+
+
+/* --- Footer fixo no bottom da janela --- */
+:root{ --footer-h: 56px; }
+
+/* Override do layout anterior para garantir comportamento desejado */
+body{ display:block; min-height:auto; padding-bottom: var(--footer-h); }
+
+.site-footer{
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: var(--footer-h);
+  display: flex; align-items: center;
+  background: #fff;
+  z-index: 20;
+}
+
+/* Ajuste do container dentro do footer para alinhar centralizado verticalmente */
+.site-footer .container{ display:flex; align-items:center; height:100%; }
