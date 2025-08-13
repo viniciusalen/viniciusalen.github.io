@@ -1,5 +1,4 @@
-
-/* styles.css — versão simples com leve melhoria visual */
+/* styles.css */
 :root{
   --accent:#2d6cdf;
   --bg:#f7f9fc;
@@ -59,12 +58,12 @@ p{margin:0 0 12px;color:var(--text)}
 ul{padding-left:18px}
 li{margin:6px 0}
 
-/* Timeline simples para formação */
+/* Timeline para formação */
 .timeline{list-style:none;padding-left:14px;margin:0 0 10px;border-left:2px solid var(--border)}
 .timeline li{padding-left:10px;margin:12px 0}
 .timeline li strong{color:#111}
 
-/* Cards simples para portfólio */
+/* Cards para portfólio */
 .cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .cards li a{
   display:block;border:1px solid var(--border);border-radius:8px;background:#fff;
@@ -137,5 +136,5 @@ body{ display:block; min-height:auto; padding-bottom: var(--footer-h); }
   z-index: 20;
 }
 
-/* Ajuste do container dentro do footer para alinhar centralizado verticalmente */
+/* Ajustando container */
 .site-footer .container{ display:flex; align-items:center; height:100%; }
